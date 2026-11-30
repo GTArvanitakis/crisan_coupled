@@ -163,7 +163,7 @@ class deterministic_model():
 
         # Output files
         self.outfile = VTKFile("./results/"+self.file_name+".pvd")
-        self.data_file = "./results/"+file_name+"_data.txt"
+        self.data_file = "./results/"+self.file_name+"_data.txt"
         self.KE = []
 
         # Time
@@ -234,19 +234,19 @@ class deterministic_model():
 
 
 hi_res = deterministic_model(
-    res=128,
-    dt=0.01,
-    file_name="btb_CM_1",
+    res=64,
+    dt=0.02,
+    file_name="hires_64",
     Lx=7, Ly=1,
     Ro=0.3,
     C_a=0.02,
-    vis_a=1/(8*10**4),
-    diff_a=1/(8*10**4),
-    vis_o=1/(8*10**4),
-    diff_o=1/(8*10**4),
+    vis_a=1/(4*10**4),
+    diff_a=1/(4*10**4),
+    vis_o=1/(4*10**4),
+    diff_o=1/(4*10**4),
     gamma=-10,
     sigma=-0.1,
-    t_end=1,
+    t_end=45,
     s_params={
         "snes_monitor": None,
         "ksp_monitor": None,
