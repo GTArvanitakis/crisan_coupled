@@ -75,7 +75,7 @@ class deterministic_model():
         self.Ta_      = Function(self.V2)
         self.To_      = Function(self.V2)
         self.p_       = Function(self.V5)  # pressure variable
-        self.div_u = Function(self.V2)     # Used by the helmholtz solver.
+        self.div_u    = Function(self.V2)  # Used by the helmholtz solver.
 
         self.ua_sol_.rename("ua_sol")
         self.p_.rename("ocean_pressure")
@@ -255,5 +255,53 @@ hi_res = deterministic_model(
     }
 )
 
-init_conds.sharma_korn_init_conditions(hi_res)
-hi_res.run()
+hi_res_nogamma = deterministic_model(
+    res=64,
+    dt=0.02,
+    file_name="hires_64_nogamma",
+    Lx=7, Ly=1,
+    Ro=0.3,
+    C_a=0.02,
+    vis_a=1/(4*10**4),
+    diff_a=1/(4*10**4),
+    vis_o=1/(4*10**4),
+    diff_o=1/(4*10**4),
+    gamma=0,
+    sigma=-0.1,
+    t_end=45,
+    s_params={
+        "snes_monitor": None,
+        "ksp_monitor": None,
+        "ksp_converged_reason": None,
+        "snes_converged_reason": None,
+    }
+)
+
+hi_res_nosigma = deterministic_model(
+    res=64,
+    dt=0.02,
+    file_name="hires_64_nosigma",
+    Lx=7, Ly=1,
+    Ro=0.3,
+    C_a=0.02,
+    vis_a=1/(4*10**4),
+    diff_a=1/(4*10**4),
+    vis_o=1/(4*10**4),
+    diff_o=1/(4*10**4),
+    gamma=-10,
+    sigma=0,
+    t_end=45,
+    s_params={
+        "snes_monitor": None,
+        "ksp_monitor": None,
+        "ksp_converged_reason": None,
+        "snes_converged_reason": None,
+    }
+)
+
+# init_conds.sharma_korn_init_conditions(hi_res)
+# hi_res.run()
+init_conds.sharma_korn_init_conditions(hi_res_nogamma)
+hi_res_nogamma.run()
+init_conds.sharma_korn_init_conditions(hi_res_nosigma)
+hi_res_nosigma.run()
