@@ -3,11 +3,9 @@ os.environ["OMP_NUM_THREADS"] = "1"
 import numpy as np
 np.set_printoptions(legacy='1.25') # avoid printing np.float64
 from firedrake import *
-import time
 from firedrake.petsc import PETSc
 
 import equations
-import init_conds
 
 
 class deterministic_model():
@@ -20,6 +18,7 @@ class deterministic_model():
             vis_o, diff_o,
             gamma, sigma,
             t_end,
+            export_int,
             s_params
     ):
         # Parameters
@@ -37,6 +36,7 @@ class deterministic_model():
         self.diff_o = diff_o
         self.gamma = gamma
         self.sigma = sigma
+        self.export_int = export_int
         self.s_params = s_params
         PETSc.Sys.Print(
             f"Simulation parameters: "
@@ -55,6 +55,29 @@ class deterministic_model():
         self.mesh = PeriodicRectangleMesh(self.Nx, self.Ny, self.Lx, self.Ly, direction="x")
         self.mesh.name = "mesh_128"
         self.x, self.y = SpatialCoordinate(self.mesh)
+
+        # Point evaluation for further data processing
+        points_x, points_y = np.meshgrid(
+            np.linspace(0, self.Lx, self.Nx+1, endpoint=True),
+            np.linspace(0, self.Ly, self.Ny+1, endpoint=True),
+            indexing='xy'
+        )
+        np.save(
+            f"{self.file_name}_evaluation_points_x.npy",
+            points_x
+        )
+        np.save(
+            f"{self.file_name}_evaluation_points_y.npy",
+            points_y
+        )
+        points_x = points_x.flatten()
+        points_y = points_y.flatten()
+        points = np.array([
+            [points_x[i], points_y[i]] for i in range(len(points_x))
+        ])
+        print(points)
+
+        self.point_eval = PointEvaluator(self.mesh, points)
 
         # Function Spaces
         self.V0 = FunctionSpace(self.mesh, "DG", 0)
@@ -169,21 +192,50 @@ class deterministic_model():
         # Time
         self.t = 0.0
         self.t_end = t_end
+        self.i = 0
 
 
     def save_and_dia(self):
+        PETSc.Sys.Print(f"Exporting data: Iteration i = {self.i}, Time t = {self.t}.")
+        # VTK visualisation
         self.outfile.write(
             self.ua_, self.Ta_, self.ua_sol_, self.uo_, self.p_, self.To_,
             time=self.t
         )
+
+        # Save point-evaluated data
+        np.save(
+            f"{self.file_name}_ua_{i}.npy",
+            self.point_eval.evaluate(self.ua_)
+        )
+        np.save(
+            f"{self.file_name}_Ta_{i}.npy",
+            self.point_eval.evaluate(self.Ta_)
+        )
+        np.save(
+            f"{self.file_name}_ua_sol_{i}.npy",
+            self.point_eval.evaluate(self.ua_sol)
+        )
+        np.save(
+            f"{self.file_name}_uo_{i}.npy",
+            self.point_eval.evaluate(self.uo_)
+        )
+        np.save(
+            f"{self.file_name}_p_{i}.npy",
+            self.point_eval.evaluate(self.p_)
+        )
+        np.save(
+            f"{self.file_name}_To_{i}.npy",
+            self.point_eval.evaluate(self.To_)
+        )
+
         energy_ = 0.5 * (norm(self.ua_) ** 2)
         self.KE.append(round(energy_, 6))
         with open(self.data_file, 'w') as kin:
             print(f'KE = {self.KE}', file = kin)
 
     def checkpoint(self):
-        h5_file = ("./results/" + self.file_name + "_grid_" + str(self.res)
-                   + "_fields_at_time_t=" + str(round(self.t, 4)) + ".h5")
+        h5_file = (f"{self.file_name}_model_state_{i}.h5")
         PETSc.Sys.Print(f'Saving the fields at t={round(self.t, 4)} into the .h5 file')
         with CheckpointFile(h5_file, 'w') as afile:
             afile.save_mesh(self.mesh)
@@ -196,11 +248,11 @@ class deterministic_model():
     def run(self):
         self.save_and_dia()
         self.checkpoint()
-        i = 0
+        # self.i = 0
         while round(self.t, 4) <= self.t_end:
             self.t += self.dt
-            i += 1
-            PETSc.Sys.Print(f"Iteration i = {i}, Time t = {self.t}.")
+            self.i += 1
+            PETSc.Sys.Print(f"Iteration i = {self.i}, Time t = {self.t}.")
 
             # Solve ATM
             PETSc.Sys.Print(f"Solving Atmosphere")
@@ -227,81 +279,7 @@ class deterministic_model():
             self.ua_sol_.assign(self.ua_sol)
 
             # Compute diagnostics and save model state
-            self.save_and_dia()
-
-            # Checkpoint file
-            self.checkpoint()
-
-
-hi_res = deterministic_model(
-    res=64,
-    dt=0.02,
-    file_name="hires_64",
-    Lx=7, Ly=1,
-    Ro=0.3,
-    C_a=0.02,
-    vis_a=1/(4*10**4),
-    diff_a=1/(4*10**4),
-    vis_o=1/(4*10**4),
-    diff_o=1/(4*10**4),
-    gamma=-10,
-    sigma=-0.1,
-    t_end=45,
-    s_params={
-        "snes_monitor": None,
-        "ksp_monitor": None,
-        "ksp_converged_reason": None,
-        "snes_converged_reason": None,
-    }
-)
-
-hi_res_nogamma = deterministic_model(
-    res=64,
-    dt=0.02,
-    file_name="hires_64_nogamma",
-    Lx=7, Ly=1,
-    Ro=0.3,
-    C_a=0.02,
-    vis_a=1/(4*10**4),
-    diff_a=1/(4*10**4),
-    vis_o=1/(4*10**4),
-    diff_o=1/(4*10**4),
-    gamma=0,
-    sigma=-0.1,
-    t_end=45,
-    s_params={
-        "snes_monitor": None,
-        "ksp_monitor": None,
-        "ksp_converged_reason": None,
-        "snes_converged_reason": None,
-    }
-)
-
-hi_res_nosigma = deterministic_model(
-    res=64,
-    dt=0.02,
-    file_name="hires_64_nosigma",
-    Lx=7, Ly=1,
-    Ro=0.3,
-    C_a=0.02,
-    vis_a=1/(4*10**4),
-    diff_a=1/(4*10**4),
-    vis_o=1/(4*10**4),
-    diff_o=1/(4*10**4),
-    gamma=-10,
-    sigma=0,
-    t_end=45,
-    s_params={
-        "snes_monitor": None,
-        "ksp_monitor": None,
-        "ksp_converged_reason": None,
-        "snes_converged_reason": None,
-    }
-)
-
-# init_conds.sharma_korn_init_conditions(hi_res)
-# hi_res.run()
-init_conds.sharma_korn_init_conditions(hi_res_nogamma)
-hi_res_nogamma.run()
-init_conds.sharma_korn_init_conditions(hi_res_nosigma)
-hi_res_nosigma.run()
+            # Also save checkpoint
+            if self.i % self.export_int == 0:
+                self.save_and_dia()
+                self.checkpoint()
