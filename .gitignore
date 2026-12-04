@@ -1,2 +1,9 @@
 /results/
 *.pyc
+*.npy
+*.pvd
+*.h5
+*.vtu
+*.txt
+*.pvtu
+*.DS_Store
