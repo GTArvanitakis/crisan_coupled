@@ -185,8 +185,8 @@ class deterministic_model():
         self.oc_solver = NonlinearVariationalSolver(prob2, nullspace=ns_ocean, solver_parameters=s_params)
 
         # Output files
-        self.outfile = VTKFile("./results/"+self.file_name+".pvd")
-        self.data_file = "./results/"+self.file_name+"_data.txt"
+        self.outfile = VTKFile(f"{self.file_name}.pvd")
+        self.data_file = f"{self.file_name}_data.txt"
         self.KE = []
 
         # Time
@@ -205,27 +205,27 @@ class deterministic_model():
 
         # Save point-evaluated data
         np.save(
-            f"{self.file_name}_ua_{i}.npy",
+            f"{self.file_name}_ua_{self.i}.npy",
             self.point_eval.evaluate(self.ua_)
         )
         np.save(
-            f"{self.file_name}_Ta_{i}.npy",
+            f"{self.file_name}_Ta_{self.i}.npy",
             self.point_eval.evaluate(self.Ta_)
         )
         np.save(
-            f"{self.file_name}_ua_sol_{i}.npy",
+            f"{self.file_name}_ua_sol_{self.i}.npy",
             self.point_eval.evaluate(self.ua_sol)
         )
         np.save(
-            f"{self.file_name}_uo_{i}.npy",
+            f"{self.file_name}_uo_{self.i}.npy",
             self.point_eval.evaluate(self.uo_)
         )
         np.save(
-            f"{self.file_name}_p_{i}.npy",
+            f"{self.file_name}_p_{self.i}.npy",
             self.point_eval.evaluate(self.p_)
         )
         np.save(
-            f"{self.file_name}_To_{i}.npy",
+            f"{self.file_name}_To_{self.i}.npy",
             self.point_eval.evaluate(self.To_)
         )
 
@@ -235,7 +235,7 @@ class deterministic_model():
             print(f'KE = {self.KE}', file = kin)
 
     def checkpoint(self):
-        h5_file = (f"{self.file_name}_model_state_{i}.h5")
+        h5_file = f"{self.file_name}_model_state_{self.i}.h5"
         PETSc.Sys.Print(f'Saving the fields at t={round(self.t, 4)} into the .h5 file')
         with CheckpointFile(h5_file, 'w') as afile:
             afile.save_mesh(self.mesh)

@@ -5,7 +5,7 @@ import os
 # First make sure that the plots folder exists
 results_dir = "gs_results"
 if not os.path.exists(results_dir):
-    os.makedirs(results_dir)
+    os.makedirs(results_dir, exist_ok=True)
 
 # The combinations of sigmas and gammas to use:
 gamma_sigmas = [
@@ -29,7 +29,7 @@ hires_models = [
         diff_o=1/(4*10**4),
         gamma=gamma,
         sigma=sigma,
-        t_end=45,
+        t_end=95.01,
         export_int=5,
         s_params={
             "snes_monitor": None,
