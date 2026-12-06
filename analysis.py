@@ -102,7 +102,7 @@ axs[1, 1].contourf(points_x, points_y, uo_y, levels=50)
 axs[2, 0].contourf(points_x, points_y, ta, levels=50)
 axs[2, 1].contourf(points_x, points_y, to, levels=50)
 axs[3, 0].contourf(points_x, points_y, p, levels=50)
-axs[3, 1].contourf(points_x, points_y, np.sqrt((ua_sol_x + ua_sol_y)**2), levels=50)
+axs[3, 1].contourf(points_x, points_y, np.sqrt(ua_sol_x**2 + ua_sol_y**2), levels=50)
 
 axs[0, 0].set_title("Zonal Velocity in Atmosphere")
 axs[0, 1].set_title("Meridional Velocity in Atmosphere")
