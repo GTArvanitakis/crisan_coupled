@@ -10,9 +10,20 @@ if not os.path.exists(results_dir):
 # The combinations of sigmas and gammas to use:
 gamma_sigmas = [
     [0,0],        # No coupling
-    [-10, -0.1],  # Full coupling
     [-10, 0],     # Sigma only: (ATM->OC)
     [0, -0.1],    # Gamma only: (OC->ATM)
+
+    [-2.5, -0.1],
+    [-5, -0.1],
+    [-7.5, -0.1],
+    
+    [-10, -0.1],  # Full coupling
+
+    [-10, -0.05],
+    [-10, -0.075],
+    [-5, -0.05],
+    
+    [-10, -0.025]
 ]
 
 hires_models = [
