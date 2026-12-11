@@ -157,7 +157,7 @@ def temperature_plot(data, suptitle_names, fig, levels=200,
         levels=levels, vmin=vmin_a, vmax=vmax_a, cmap="bwr"
     )
         cf.set_edgecolor("face")
-        subfigs[i].colorbar(cf,)
+        subfigs[i].colorbar(cf)
         subfigs[i].suptitle(suptitle_names[i])
 
     # Ocean
@@ -166,7 +166,7 @@ def temperature_plot(data, suptitle_names, fig, levels=200,
         ax = subfigs[i].subplots()
         cf = ax.contourf(
         data[i]["points_x"], data[i]["points_y"], data[i]["to"], 
-        levels=levels, vmin=vmin_o, vmax=vmax_o, cmap="bwr_r"
+        levels=levels, vmin=vmin_o, vmax=vmax_o, cmap="bwr"
     )
         cf.set_edgecolor("face")
         subfigs[i].colorbar(cf)
@@ -260,7 +260,7 @@ t = timestep * 0.2
 
 fig = plt.figure(layout='constrained', figsize=(20, 10))
 velocity_plot(data, suptitle_names, fig, levels=50)
-fig.suptitle(r"Velocity Magnitudes ($\gamma$=-10)", fontsize='xx-large')
+fig.suptitle(r"Velocity Magnitudes ($\gamma$ = -10)", fontsize='xx-large')
 fig.savefig("velocity_magnitudes_varysigma.pdf")
 del fig
 
@@ -283,7 +283,7 @@ t = timestep * 0.2
 
 fig = plt.figure(layout='constrained', figsize=(20, 10))
 velocity_plot(data, suptitle_names, fig, levels=50)
-fig.suptitle("Velocity Magnitudes", fontsize='xx-large')
+fig.suptitle(r"Velocity Magnitudes ($\sigma$ = -0.1)", fontsize='xx-large')
 fig.savefig("velocity_magnitudes_varygamma.pdf")
 
 velocity_plot(data, suptitle_names, fig)
