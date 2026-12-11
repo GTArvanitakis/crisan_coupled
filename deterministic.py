@@ -252,7 +252,7 @@ class deterministic_model():
         while round(self.t, 4) <= self.t_end:
             self.t += self.dt
             self.i += 1
-            PETSc.Sys.Print(f"Iteration i = {self.i}, Time t = {self.t}.")
+            PETSc.Sys.Print(f"[{self.file_name}] Iteration i = {self.i}, Time t = {self.t}.")
 
             # Solve ATM
             PETSc.Sys.Print(f"Solving Atmosphere")
