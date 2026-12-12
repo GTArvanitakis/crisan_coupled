@@ -2,7 +2,7 @@ import matplotlib.pyplot as plt
 import matplotlib.animation as mpla
 import numpy as np
 
-from poster_plots import temperature_plot, velocity_plot
+from plots import temperature_plot, velocity_plot
 
 
 def load_data(results_dir, experiment_name, timestep):

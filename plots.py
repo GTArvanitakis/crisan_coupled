@@ -328,7 +328,7 @@ t = timestep * 0.2
 
 fig = plt.figure(layout='constrained', figsize=(20, 10))
 temperature_plot(data, suptitle_names, fig, levels=50)
-fig.suptitle(r"Temperatures ($\gamma$ = -10)", fontsize='xx-large')
+fig.suptitle(r"Temperatures ($\sigma$ = -0.1)", fontsize='xx-large')
 fig.savefig("temps_varygamma.pdf")
 del fig
 # %%
