@@ -59,4 +59,6 @@ The simulation results will be places on a (newly created, if necessary) folder 
 
 ``plots.py``: Contains code for few interesting field plots.
 
-``poster_plot.py``: Contains the code for generating the large field plot used in the [MFC CDT](https://www.mfccdt.ac.uk/) poster displayed on 15/12/2026
+``poster_plot.py``: Contains the code for generating the large field plot used in the [MFC CDT](https://www.mfccdt.ac.uk/) poster displayed on 15/12/2026.
+
+<img src="poster_plot.png" alt="Poster Field PLots" width="100%">

@@ -167,4 +167,5 @@ guide_fig.add_artist(lines.Line2D([0.5, 0.5], [0.10, 0.43], linewidth=3, color="
 guide_fig.add_artist(lines.Line2D([0.5, 0.5], [0.53, 0.88], linewidth=3, color="black"))
 
 fig_full.savefig("poster_plot.pdf")
+fig_full.savefig("poster_plot.png")
 del fig
