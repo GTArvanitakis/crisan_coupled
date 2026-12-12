@@ -1,5 +1,17 @@
 # A Deterministic Coupled Ocean-Atmosphere Model
 
+<img src="poster_plot.png" alt="Poster Field PLots" width="100%"></img>
+From left to right we have the magnitude of the velocity in the Atmosphere (ATM) and Ocean (OC) and the temperature deviations in ATM and OC at $t=60$. From top to bottom we increase the value of the ATM->OC coupling parameter until we reach the fully coupled model in the fifth row. Thereafter, we decrease the OC->ATM parameter. 
+
+We make the following observations: 
+
+1. The jet in the atmosphere is visible only when atmosphere does not influence the ocean. The (nearly steady) OC prevents the formation of large vortices in the ATM. 
+
+2. The formation of eddies in the ATM largely corresponds to those in OC unless there is zero coupling in one direction. 
+
+3. Decreasing OC to ATM coupling still affects the Eddy stuctures in the ocean, demonstrating the presence of higher-order interactions through the feedback loop.
+
+#
 This repository contains code for solving for following equations [Crisan et al (2023)](https://doi.org/10.1088/1361-6544/ace1ce):
 
 ```math
@@ -60,5 +72,3 @@ The simulation results will be places on a (newly created, if necessary) folder 
 ``plots.py``: Contains code for few interesting field plots.
 
 ``poster_plot.py``: Contains the code for generating the large field plot used in the [MFC CDT](https://www.mfccdt.ac.uk/) poster displayed on 15/12/2026.
-
-<img src="poster_plot.png" alt="Poster Field PLots" width="100%">
