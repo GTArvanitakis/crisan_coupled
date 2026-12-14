@@ -159,10 +159,10 @@ def do_animations(results_dir, experiment_name):
     anim.save(f"test_anim_{experiment_name}.mp4", fps=30)
     plt.close()
 
-# do_animations("./gs_results_npy", "hires_64_-10_-0.1")
-do_animations("./gs_results_npy", "hires_64_0_-0.1")
-do_animations("./gs_results_npy", "hires_64_-10_0")
-do_animations("./gs_results_npy", "hires_64_0_0")
+# do_animations("./gs_results", "hires_64_-10_-0.1")
+do_animations("./gs_results", "hires_64_0_-0.1")
+do_animations("./gs_results", "hires_64_-10_0")
+do_animations("./gs_results", "hires_64_0_0")
 
 
 # Animate
@@ -178,7 +178,7 @@ def plot_next_frame(frame, fig, suptitle_names):
     print(f"Frame {frame}")
     fig.clear()
     data = [
-        load_data("./gs_results_npy", name, frame) 
+        load_data("./gs_results", name, frame) 
         for name in [
             "hires_64_-10_-0.025", 
             "hires_64_-10_-0.05", 
@@ -212,7 +212,7 @@ def plot_next_frame(frame, fig, suptitle_names):
     print(f"Frame {frame}")
     fig.clear()
     data = [
-        load_data("./gs_results_npy", name, frame) 
+        load_data("./gs_results", name, frame) 
         for name in [
             "hires_64_-10_-0.025", 
             "hires_64_-10_-0.05", 

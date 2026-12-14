@@ -176,13 +176,13 @@ def temperature_plot(data, suptitle_names, fig, levels=200,
     fig1.suptitle("Ocean", fontsize="xx-large")
 
 # %%
-# print(get_maxima("./gs_results_npy", "hires_64_-10_-0.1"))
+# print(get_maxima("./gs_results", "hires_64_-10_-0.1"))
 
 # %% 
 
 timestep = 3000
 data = [
-    load_data("./gs_results_npy", name, timestep) 
+    load_data("./gs_results", name, timestep) 
     for name in ["hires_64_0_0", "hires_64_0_-0.1", "hires_64_-10_0", "hires_64_-10_-0.1"]
 ]
 suptitle_names = ["No Coupling", r"Atmosphere to Ocean $\downarrow$", r"Ocean to Atmosphere $\uparrow$", r"Full Coupling $\uparrow\downarrow$"]
@@ -210,7 +210,7 @@ del fig
 
 timestep = 3000
 data = [
-    load_data("./gs_results_npy", name, timestep) 
+    load_data("./gs_results", name, timestep) 
     for name in ["hires_64_0_0", "hires_64_0_-0.1", "hires_64_-10_0", "hires_64_-10_-0.1"]
 ]
 suptitle_names = ["No Coupling", r"Atmosphere to Ocean $\downarrow$", r"Ocean to Atmosphere $\uparrow$", r"Full Coupling $\uparrow\downarrow$"]
@@ -228,7 +228,7 @@ del fig
 
 timestep = 3000
 data = [
-    load_data("./gs_results_npy", name, timestep) 
+    load_data("./gs_results", name, timestep) 
     for name in ["hires_64_0_0", "hires_64_0_-0.1", "hires_64_-10_0", "hires_64_-10_-0.1"]
 ]
 suptitle_names = ["No Coupling", r"Atmosphere to Ocean Coupling $\downarrow$", r"Ocean to Atmosphere Coupling $\uparrow$", r"Full Coupling $\uparrow\downarrow$"]
@@ -247,7 +247,7 @@ del fig
 
 timestep = 3000
 data = [
-    load_data("./gs_results_npy", name, timestep) 
+    load_data("./gs_results", name, timestep) 
     for name in ["hires_64_-10_-0.025", "hires_64_-10_-0.05", "hires_64_-10_-0.075", "hires_64_-10_-0.1"]
 ]
 suptitle_names = [
@@ -270,7 +270,7 @@ del fig
 
 timestep = 3000
 data = [
-    load_data("./gs_results_npy", name, timestep) 
+    load_data("./gs_results", name, timestep) 
     for name in ["hires_64_-2.5_-0.1", "hires_64_-5_-0.1", "hires_64_-7.5_-0.1", "hires_64_-10_-0.1"]
 ]
 suptitle_names = [
@@ -293,7 +293,7 @@ del fig
 # Temperatures in both ocean and atmosphere vary sigma
 timestep = 3000
 data = [
-    load_data("./gs_results_npy", name, timestep) 
+    load_data("./gs_results", name, timestep) 
     for name in ["hires_64_-10_-0.025", "hires_64_-10_-0.05", "hires_64_-10_-0.075", "hires_64_-10_-0.1"]
 ]
 suptitle_names = [
@@ -315,7 +315,7 @@ del fig
 # Temperatures in both ocean and atmosphere vary gamma
 timestep = 3000
 data = [
-    load_data("./gs_results_npy", name, timestep) 
+    load_data("./gs_results", name, timestep) 
     for name in ["hires_64_-2.5_-0.1", "hires_64_-5_-0.1", "hires_64_-7.5_-0.1", "hires_64_-10_-0.1"]
 ]
 suptitle_names = [

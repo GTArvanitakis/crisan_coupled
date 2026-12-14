@@ -46,7 +46,7 @@ def load_data(results_dir, experiment_name, timestep):
 
 timestep = 3000
 data = [
-    load_data("./gs_results_npy", name, timestep) 
+    load_data("./gs_results", name, timestep) 
     for name in [
         "hires_64_-10_0",
         "hires_64_-10_-0.025", 

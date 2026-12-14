@@ -2,7 +2,7 @@ from deterministic import deterministic_model
 import init_conds
 import os
 
-# First make sure that the plots folder exists
+# First make sure that the folder for storing the results
 results_dir = "gs_results"
 if not os.path.exists(results_dir):
     os.makedirs(results_dir, exist_ok=True)
